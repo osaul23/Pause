@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PAUSE" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <script>
+    (function () {
+      try {
+        var c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        var ctx = c.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#111113';
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(90, 90, 58, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        function roundRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          ctx.fill();
+        }
+        roundRect(64, 58, 18, 64, 9);
+        roundRect(98, 58, 18, 64, 9);
+
+        document.getElementById('appleTouchIcon').href = c.toDataURL('image/png');
+      } catch (_) {}
+    })();
+  </script>
+  <title>PAUSE — Emotional regulation</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-2: #F7F7FA;
+      --ink: #000000;
+      --secondary: #6E6E73;
+      --tertiary: #8E8E93;
+      --line: rgba(60, 60, 67, 0.12);
+      --fill: rgba(120, 120, 128, 0.12);
+      --fill-strong: rgba(120, 120, 128, 0.2);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --amber: #FF9500;
+      --amber-soft: rgba(255, 149, 0, 0.14);
+      --red: #FF3B30;
+      --glass: rgba(255, 255, 255, 0.82);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --nav-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000000;
+        --surface: #1C1C1E;
+        --surface-2: #242426;
+        --ink: #F5F5F7;
+        --secondary: #AEAEB2;
+        --tertiary: #8E8E93;
+        --line: rgba(255, 255, 255, 0.13);
+        --fill: rgba(120, 120, 128, 0.24);
+        --fill-strong: rgba(120, 120, 128, 0.36);
+        --accent: #0A84FF;
+        --accent-soft: rgba(10, 132, 255, 0.18);
+        --green: #30D158;
+        --green-soft: rgba(48, 209, 88, 0.18);
+        --amber: #FF9F0A;
+        --amber-soft: rgba(255, 159, 10, 0.18);
+        --red: #FF453A;
+        --glass: rgba(28, 28, 30, 0.82);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+        --nav-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1C1C1E;
+      --surface-2: #242426;
+      --ink: #F5F5F7;
+      --secondary: #AEAEB2;
+      --tertiary: #8E8E93;
+      --line: rgba(255, 255, 255, 0.13);
+      --fill: rgba(120, 120, 128, 0.24);
+      --fill-strong: rgba(120, 120, 128, 0.36);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.18);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --red: #FF453A;
+      --glass: rgba(28, 28, 30, 0.82);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --nav-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #111113;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .tagline {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section labels */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 6px 10px;
+    }
+
+    .sec-head:first-child {
+      margin-top: 2px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .text-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-btn:active {
+      background: var(--accent-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 18px;
+    }
+
+    /* Circuit Breaker / Breath Card */
+    .breath-card {
+      padding: 20px 18px 18px;
+      text-align: center;
+    }
+
+    .breath-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--fill);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .pill-group button {
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-group button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 6px auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .breath-halo {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
+      transform: scale(0.76);
+      transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), opacity 0.4s ease;
+      opacity: 0.6;
+    }
+
+    .breath-halo.inhale {
+      transform: scale(1.16);
+      opacity: 1;
+      transition-duration: 4s;
+    }
+
+    .breath-halo.hold {
+      transform: scale(1.16);
+      opacity: 0.9;
+      transition-duration: 0.4s;
+    }
+
+    .breath-halo.exhale {
+      transform: scale(0.72);
+      opacity: 0.55;
+      transition-duration: 6s;
+    }
+
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--fill);
+      stroke-width: 6;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+
+    .breath-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .timer-readout {
+      font-size: 32px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .phase-label {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 13px;
+      border: 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--fill);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Guided 6-step protocol */
+    .step-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      padding: 14px 16px 0;
+    }
+
+    .step-pip {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--fill);
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-pip.done {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step-pip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-body {
+      padding: 16px 18px 18px;
+    }
+
+    .step-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .step-heading {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      margin: 6px 0 0;
+      color: var(--secondary);
+      font-size: 15px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .callout-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .callout-text {
+      font-size: 15px;
+      font-weight: 550;
+      margin: 0;
+    }
+
+    .callout.good {
+      background: var(--green-soft);
+      border-color: transparent;
+    }
+
+    .callout.good .callout-label {
+      color: var(--green);
+    }
+
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: transparent;
+    }
+
+    .callout.warn .callout-label {
+      color: var(--amber);
+    }
+
+    /* Check toggles */
+    .check-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 550;
+      user-select: none;
+    }
+
+    .switch {
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--fill-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease;
+    }
+
+    .check-row[aria-checked="true"] .switch {
+      background: var(--green);
+    }
+
+    .check-row[aria-checked="true"] .switch::after {
+      transform: translateX(18px);
+    }
+
+    /* Inputs */
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .step-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* All-steps quick reference list */
+    .all-steps {
+      list-style: none;
+      margin: 0;
+      padding: 4px 16px;
+    }
+
+    .all-steps li {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      padding: 13px 0;
+      align-items: start;
+      cursor: pointer;
+    }
+
+    .all-steps li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .step-title-sm {
+      display: block;
+      font-weight: 650;
+      font-size: 15px;
+    }
+
+    .step-sub-sm {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    /* Principle Banner */
+    .principle {
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .principle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Guide search & accordion */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--fill);
+      border-radius: 13px;
+      padding: 0 13px;
+      height: 42px;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .guide-list {
+      padding: 0 16px;
+    }
+
+    .guide-item + .guide-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .guide-trigger {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 13px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .guide-name {
+      font-size: 16px;
+      font-weight: 650;
+      display: block;
+    }
+
+    .guide-need {
+      font-size: 13px;
+      color: var(--secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .chev {
+      color: var(--tertiary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .guide-item.open .chev {
+      transform: rotate(180deg);
+    }
+
+    .guide-panel {
+      display: none;
+      padding: 0 0 16px;
+    }
+
+    .guide-item.open .guide-panel {
+      display: block;
+    }
+
+    .guide-meta {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-block {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 14px;
+    }
+
+    .meta-block strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 3px;
+    }
+
+    .meta-block.action-block {
+      background: var(--accent-soft);
+    }
+
+    .meta-block.action-block strong {
+      color: var(--accent);
+    }
+
+    /* Safeguards */
+    .guard-list {
+      padding: 0 16px;
+    }
+
+    .guard-item {
+      padding: 15px 0;
+    }
+
+    .guard-item + .guard-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .guard-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guard-body {
+      margin: 0;
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    /* 24h Cooling-Off Queue */
+    .defer-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .defer-form .field-input {
+      margin-top: 0;
+    }
+
+    .defer-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .defer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .defer-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .defer-time {
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .defer-time.ready {
+      color: var(--green);
+    }
+
+    /* Log */
+    .log-list {
+      padding: 0 16px;
+    }
+
+    .log-item {
+      padding: 13px 0;
+    }
+
+    .log-item + .log-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .log-emotion {
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .log-ts {
+      font-size: 12px;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-choice {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .log-note {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    .empty {
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    .foot {
+      margin: 22px 6px 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Floating Frosted Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: var(--nav-shadow);
+      z-index: 60;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      border-radius: 999px;
+      min-height: 48px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <rect x="8.2" y="7.5" width="2.8" height="9" rx="1.4" fill="#FFFFFF"/>
+            <rect x="13" y="7.5" width="2.8" height="9" rx="1.4" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PAUSE.</h1>
+          <p class="tagline">Feel the emotion. Choose the response.</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle appearance" title="Toggle appearance">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- VIEW 1: IN THE MOMENT -->
+    <section id="view-pause" class="view active" aria-label="In the moment">
+      <div class="sec-head">
+        <h2 class="sec-title">Circuit Breaker</h2>
+        <div class="pill-group" id="durationGroup" role="radiogroup" aria-label="Pause duration">
+          <button type="button" data-sec="30">30s</button>
+          <button type="button" data-sec="60" class="active">60s</button>
+          <button type="button" data-sec="90">90s</button>
+        </div>
+      </div>
+
+      <div class="card breath-card">
+        <div class="breath-stage">
+          <div class="breath-halo" id="breathHalo"></div>
+          <svg class="ring-svg" viewBox="0 0 156 156" aria-hidden="true">
+            <circle class="ring-track" cx="78" cy="78" r="70" />
+            <circle class="ring-progress" id="ringProgress" cx="78" cy="78" r="70" stroke-dasharray="439.82" stroke-dashoffset="0" />
+          </svg>
+          <div class="breath-center">
+            <div class="timer-readout" id="timerReadout">01:00</div>
+            <div class="phase-label" id="phaseLabel" aria-live="polite">Ready to pause</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="breathToggle">Start Pause</button>
+          <button type="button" class="btn btn-secondary" id="breathReset">Reset</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">In the Moment</h2>
+        <button type="button" class="text-btn" id="toggleViewMode">All 6 steps</button>
+      </div>
+
+      <div class="card" id="guidedCard">
+        <div class="step-bar" id="stepBar" role="tablist" aria-label="Protocol steps"></div>
+        <div class="step-body" id="stepBody"></div>
+      </div>
+
+      <div class="card" id="overviewCard" style="display:none;">
+        <ol class="all-steps" id="allStepsList"></ol>
+      </div>
+
+      <div class="principle">
+        <span class="principle-dot" aria-hidden="true"></span>
+        <span>An emotion is a signal, not necessarily an instruction.</span>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EMOTION GUIDE -->
+    <section id="view-guide" class="view" aria-label="Emotion guide">
+      <div class="sec-head">
+        <h2 class="sec-title">Emotion Guide</h2>
+        <span class="tagline" id="guideCount">13 emotions</span>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="guideSearch" type="search" placeholder="Search emotions, needs, or impulses" aria-label="Search emotion guide" />
+      </div>
+
+      <div class="card">
+        <div class="guide-list" id="guideList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SAFEGUARDS & LOG -->
+    <section id="view-safeguards" class="view" aria-label="Safeguards and history">
+      <div class="sec-head">
+        <h2 class="sec-title">Safeguards</h2>
+      </div>
+
+      <div class="card">
+        <div class="guard-list">
+          <article class="guard-item">
+            <h3 class="guard-title">Money</h3>
+            <p class="guard-body">Wait 24 hours before unplanned nonessential purchases. Use gambling blocks rather than relying on willpower alone.</p>
+          </article>
+          <article class="guard-item">
+            <h3 class="guard-title">Relationships</h3>
+            <p class="guard-body">Do not chase reassurance or withdraw to punish. Make room for reciprocity.</p>
+          </article>
+          <article class="guard-item">
+            <h3 class="guard-title">Mood</h3>
+            <p class="guard-body">Protect sleep and routine. If impulsivity, racing thoughts, reduced need for sleep or low mood increase, contact your mental health team promptly.</p>
+          </article>
+          <article class="guard-item">
+            <h3 class="guard-title">Recovery</h3>
+            <p class="guard-body">Rest is a valid response. Progress is measured by actions aligned with your values, not by the absence of difficult emotions.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">24-Hour Cooling-Off Queue</h2>
+      </div>
+
+      <div class="card card-pad">
+        <form class="defer-form" id="deferForm">
+          <input id="deferInput" class="field-input" type="text" placeholder="Park an unplanned purchase or decision…" maxlength="90" required />
+          <button type="submit" class="btn btn-primary">Hold 24h</button>
+        </form>
+        <div class="defer-list" id="deferList"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Recent Pauses</h2>
+        <button type="button" class="text-btn" id="clearLogBtn">Clear</button>
+      </div>
+
+      <div class="card">
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <footer class="foot">
+        A personal working framework, not a clinical assessment or a substitute for professional care. Runs 100% on-device with local storage only—no accounts, tracking, or external requests.
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-btn active" data-view="pause">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/>
+      </svg>
+      <span>Pause</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="guide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>Guide</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="safeguards">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>Safeguards</span>
+    </button>
+  </nav>
+
+  <script>
+    const STEPS = [
+      {
+        num: 1,
+        title: 'Pause',
+        desc: 'Interrupt the automatic response. You do not need to act immediately.'
+      },
+      {
+        num: 2,
+        title: 'Identify the emotion',
+        desc: 'What am I feeling? What triggered it?'
+      },
+      {
+        num: 3,
+        title: 'Recognise the impulse',
+        desc: 'What am I compelled to do?'
+      },
+      {
+        num: 4,
+        title: 'Identify the need',
+        desc: 'What am I actually seeking?'
+      },
+      {
+        num: 5,
+        title: 'Evaluate',
+        desc: 'Will this action address my need and align with my values?'
+      },
+      {
+        num: 6,
+        title: 'Respond consciously',
+        desc: 'Choose a healthy action, defer the decision, or allow the feeling to pass.'
+      }
+    ];
+
+    const EMOTIONS = [
+      {
+        id: 'loneliness',
+        name: 'Loneliness',
+        need: 'Connection and intimacy',
+        impulse: 'Paid intimacy or impulsive spending',
+        instead: 'Arrange a low-cost recurring social activity or contact someone you trust.'
+      },
+      {
+        id: 'insecurity',
+        name: 'Insecurity',
+        need: 'Self-acceptance',
+        impulse: 'Seeking validation or postponing dating',
+        instead: 'Take one small step towards dating or authentic vulnerability as you are today.'
+      },
+      {
+        id: 'rejection',
+        name: 'Perceived rejection',
+        need: 'Acceptance and reciprocity',
+        impulse: 'Repeated messaging or disappearing',
+        instead: 'Express interest clearly once, then give the other person space to reciprocate.'
+      },
+      {
+        id: 'frustration',
+        name: 'Frustration',
+        need: 'Respect and understanding',
+        impulse: 'Acting out',
+        instead: 'Go for a walk or exercise gently; communicate your concern once calmer.'
+      },
+      {
+        id: 'resentment',
+        name: 'Resentment',
+        need: 'Fairness and reciprocity',
+        impulse: 'Retaliatory withdrawal',
+        instead: 'Reduce disproportionate effort and state a boundary without punishment.'
+      },
+      {
+        id: 'bitterness',
+        name: 'Bitterness',
+        need: 'Emotional resolution',
+        impulse: 'Comparison or competition',
+        instead: 'Disengage from the comparison and choose an activity aligned with your values.'
+      },
+      {
+        id: 'guilt',
+        name: 'Guilt',
+        need: 'Repair or reassurance',
+        impulse: 'Overcompensating',
+        instead: 'Ask whether you caused harm. Apologise if needed; otherwise allow the discomfort to pass.'
+      },
+      {
+        id: 'shame',
+        name: 'Shame',
+        need: 'Self-acceptance',
+        impulse: 'Avoidance or self-criticism',
+        instead: 'Separate behaviour from identity; discuss the pattern in therapy.'
+      },
+      {
+        id: 'regret',
+        name: 'Regret',
+        need: 'Corrective action',
+        impulse: 'Rumination',
+        instead: 'Identify the trigger and put one preventative measure in place.'
+      },
+      {
+        id: 'anxiety',
+        name: 'Anxiety or nervousness',
+        need: 'Security and certainty',
+        impulse: 'Excessive planning or reassurance-seeking',
+        instead: 'Identify one controllable step and defer major decisions.'
+      },
+      {
+        id: 'excitement',
+        name: 'Excitement or relief',
+        need: 'Celebration and stability',
+        impulse: 'Impulsive spending or novelty-seeking',
+        instead: 'Celebrate within existing plans; delay new spending commitments.'
+      },
+      {
+        id: 'sadness',
+        name: 'Sadness',
+        need: 'Care and companionship',
+        impulse: 'Seeking immediate stimulation',
+        instead: 'Maintain routine, rest and reach out to someone supportive.'
+      },
+      {
+        id: 'exhaustion',
+        name: 'Emotional exhaustion',
+        need: 'Recovery',
+        impulse: 'Forcing productivity',
+        instead: 'Reduce demands, eat, rest and protect your sleep.'
+      }
+    ];
+
+    const RESPONSE_CHOICES = [
+      'Choose a healthy action',
+      'Defer the decision',
+      'Allow the feeling to pass'
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const STATE = {
+      view: 'pause',
+      overviewMode: false,
+      step: 1,
+      selectedEmotionId: null,
+      triggerNote: '',
+      checkNeed: false,
+      checkValues: false,
+      chosenResponse: RESPONSE_CHOICES[0],
+      actionNote: '',
+      openGuideId: null,
+      confirmClear: false,
+      logs: safeRead('pause_logs_v1', []),
+      defers: safeRead('pause_defers_v1', []),
+      breath: {
+        total: 60,
+        remaining: 60,
+        running: false,
+        intervalId: null,
+        elapsed: 0
+      }
+    };
+
+    const CIRCUMFERENCE = 2 * Math.PI * 70;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* Theme */
+    function initTheme() {
+      const saved = safeRead('pause_theme_v1', null);
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      updateThemeIcon();
+    }
+
+    function isDarkActive() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit) return explicit === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      const dark = isDarkActive();
+      $('themeIcon').innerHTML = dark
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    $('themeBtn').addEventListener('click', () => {
+      const next = isDarkActive() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      safeWrite('pause_theme_v1', next);
+      updateThemeIcon();
+    });
+
+    /* Breath Timer (4s inhale / 4s hold / 6s exhale = 14s cycle) */
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateBreathVisual() {
+      const b = STATE.breath;
+      $('timerReadout').textContent = formatMMSS(b.remaining);
+      const ratio = 1 - (b.remaining / b.total);
+      $('ringProgress').style.strokeDashoffset = (CIRCUMFERENCE * ratio).toFixed(2);
+
+      const halo = $('breathHalo');
+      if (!b.running) {
+        halo.className = 'breath-halo';
+        $('phaseLabel').textContent = b.remaining === 0 ? 'Pause complete' : 'Ready to pause';
+        $('breathToggle').textContent = b.remaining === b.total ? 'Start Pause' : (b.remaining === 0 ? 'Restart' : 'Resume');
+        return;
+      }
+
+      $('breathToggle').textContent = 'Stop';
+      const cyclePos = b.elapsed % 14;
+      if (cyclePos < 4) {
+        halo.className = 'breath-halo inhale';
+        $('phaseLabel').textContent = 'Breathe in · 4s';
+      } else if (cyclePos < 8) {
+        halo.className = 'breath-halo hold';
+        $('phaseLabel').textContent = 'Hold · 4s';
+      } else {
+        halo.className = 'breath-halo exhale';
+        $('phaseLabel').textContent = 'Exhale slowly · 6s';
+      }
+    }
+
+    function stopBreath() {
+      const b = STATE.breath;
+      b.running = false;
+      clearInterval(b.intervalId);
+      b.intervalId = null;
+      updateBreathVisual();
+    }
+
+    function startBreath() {
+      const b = STATE.breath;
+      if (b.remaining <= 0) {
+        b.remaining = b.total;
+        b.elapsed = 0;
+      }
+      b.running = true;
+      updateBreathVisual();
+      b.intervalId = setInterval(() => {
+        b.remaining -= 1;
+        b.elapsed += 1;
+        if (b.remaining <= 0) {
+          b.remaining = 0;
+          stopBreath();
+          showToast('Pause complete');
+        } else {
+          updateBreathVisual();
+        }
+      }, 1000);
+    }
+
+    $('breathToggle').addEventListener('click', () => {
+      if (STATE.breath.running) stopBreath();
+      else startBreath();
+    });
+
+    $('breathReset').addEventListener('click', () => {
+      stopBreath();
+      STATE.breath.remaining = STATE.breath.total;
+      STATE.breath.elapsed = 0;
+      updateBreathVisual();
+    });
+
+    $('durationGroup').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-sec]');
+      if (!btn) return;
+      stopBreath();
+      const sec = Number(btn.dataset.sec);
+      STATE.breath.total = sec;
+      STATE.breath.remaining = sec;
+      STATE.breath.elapsed = 0;
+      $('durationGroup').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === btn));
+      updateBreathVisual();
+    });
+
+    /* Guided 6-Step Protocol */
+    function getSelectedEmotion() {
+      return EMOTIONS.find(e => e.id === STATE.selectedEmotionId) || null;
+    }
+
+    function renderOverviewSteps() {
+      $('allStepsList').innerHTML = STEPS.map(s => `
+        <li data-jump="${s.num}">
+          <span class="num">${s.num}</span>
+          <div>
+            <span class="step-title-sm">${esc(s.title)}</span>
+            <p class="step-sub-sm">${esc(s.desc)}</p>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    $('allStepsList').addEventListener('click', e => {
+      const li = e.target.closest('li[data-jump]');
+      if (!li) return;
+      STATE.step = Number(li.dataset.jump);
+      STATE.overviewMode = false;
+      syncModeCards();
+      renderStep();
+    });
+
+    function syncModeCards() {
+      $('guidedCard').style.display = STATE.overviewMode ? 'none' : 'block';
+      $('overviewCard').style.display = STATE.overviewMode ? 'block' : 'none';
+      $('toggleViewMode').textContent = STATE.overviewMode ? 'Guided mode' : 'All 6 steps';
+    }
+
+    $('toggleViewMode').addEventListener('click', () => {
+      STATE.overviewMode = !STATE.overviewMode;
+      syncModeCards();
+    });
+
+    function renderStep() {
+      $('stepBar').innerHTML = STEPS.map(s => {
+        const cls = s.num === STATE.step ? 'active' : (s.num < STATE.step ? 'done' : '');
+        return `<button type="button" class="step-pip ${cls}" data-step="${s.num}" role="tab" aria-selected="${s.num === STATE.step}">${s.num}</button>`;
+      }).join('');
+
+      const s = STEPS[STATE.step - 1];
+      const emo = getSelectedEmotion();
+      let extra = '';
+
+      if (STATE.step === 1) {
+        extra = `
+          <div class="callout">
+            <div class="callout-label">Anchor</div>
+            <p class="callout-text">Give yourself 60 seconds using the circuit breaker above before deciding anything.</p>
+          </div>
+        `;
+      } else if (STATE.step === 2) {
+        extra = `
+          <div class="chip-wrap" id="emotionChips">
+            ${EMOTIONS.map(e => `
+              <button type="button" class="chip ${STATE.selectedEmotionId === e.id ? 'selected' : ''}" data-emo="${e.id}">${esc(e.name)}</button>
+            `).join('')}
+          </div>
+          <input id="triggerInput" class="field-input" type="text" placeholder="Optional: What triggered this?" value="${esc(STATE.triggerNote)}" maxlength="120" />
+        `;
+      } else if (STATE.step === 3) {
+        extra = emo
+          ? `
+            <div class="callout warn">
+              <div class="callout-label">Common impulse for ${esc(emo.name)}</div>
+              <p class="callout-text">${esc(emo.impulse)}</p>
+            </div>
+          `
+          : `
+            <div class="callout">
+              <div class="callout-label">Tip</div>
+              <p class="callout-text">Select an emotion in Step 2 to surface the typical impulse to watch for.</p>
+            </div>
+          `;
+      } else if (STATE.step === 4) {
+        extra = emo
+          ? `
+            <div class="callout">
+              <div class="callout-label">Underlying need for ${esc(emo.name)}</div>
+              <p class="callout-text">${esc(emo.need)}</p>
+            </div>
+          `
+          : `
+            <div class="callout">
+              <div class="callout-label">Tip</div>
+              <p class="callout-text">Look underneath the urge—connection, fairness, safety, self-acceptance, or rest?</p>
+            </div>
+          `;
+      } else if (STATE.step === 5) {
+        extra = `
+          <div class="check-list">
+            <div class="check-row" role="switch" tabindex="0" data-check="need" aria-checked="${STATE.checkNeed}">
+              <span>Will this genuinely address my need?</span>
+              <span class="switch" aria-hidden="true"></span>
+            </div>
+            <div class="check-row" role="switch" tabindex="0" data-check="values" aria-checked="${STATE.checkValues}">
+              <span>Does it align with my values?</span>
+              <span class="switch" aria-hidden="true"></span>
+            </div>
+          </div>
+        `;
+      } else if (STATE.step === 6) {
+        extra = `
+          ${emo ? `
+            <div class="callout good">
+              <div class="callout-label">Instead (${esc(emo.name)})</div>
+              <p class="callout-text">${esc(emo.instead)}</p>
+            </div>
+          ` : ''}
+          <div class="chip-wrap" id="responseChips">
+            ${RESPONSE_CHOICES.map(r => `
+              <button type="button" class="chip ${STATE.chosenResponse === r ? 'selected' : ''}" data-resp="${esc(r)}">${esc(r)}</button>
+            `).join('')}
+          </div>
+          <input id="actionNoteInput" class="field-input" type="text" placeholder="Optional: Next concrete step (e.g. walk, wait 24h, sleep)" value="${esc(STATE.actionNote)}" maxlength="120" />
+        `;
+      }
+
+      const prevBtn = STATE.step > 1
+        ? `<button type="button" class="btn btn-secondary" id="prevStepBtn">Back</button>`
+        : `<button type="button" class="btn btn-ghost" id="resetFlowBtn">Clear</button>`;
+
+      const nextBtn = STATE.step < 6
+        ? `<button type="button" class="btn btn-primary" id="nextStepBtn">Next step</button>`
+        : `<button type="button" class="btn btn-primary" id="completeFlowBtn">Save Pause</button>`;
+
+      $('stepBody').innerHTML = `
+        <div class="step-kicker">Step ${s.num} of 6</div>
+        <h3 class="step-heading">${esc(s.title)}</h3>
+        <p class="step-desc">${esc(s.desc)}</p>
+        ${extra}
+        <div class="step-nav">${prevBtn}${nextBtn}</div>
+      `;
+
+      const trig = $('triggerInput');
+      if (trig) trig.addEventListener('input', e => { STATE.triggerNote = e.target.value; });
+      const act = $('actionNoteInput');
+      if (act) act.addEventListener('input', e => { STATE.actionNote = e.target.value; });
+    }
+
+    $('stepBar').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-step]');
+      if (!btn) return;
+      STATE.step = Number(btn.dataset.step);
+      renderStep();
+    });
+
+    $('stepBody').addEventListener('click', e => {
+      const emoBtn = e.target.closest('button[data-emo]');
+      if (emoBtn) {
+        const id = emoBtn.dataset.emo;
+        STATE.selectedEmotionId = STATE.selectedEmotionId === id ? null : id;
+        renderStep();
+        return;
+      }
+
+      const respBtn = e.target.closest('button[data-resp]');
+      if (respBtn) {
+        STATE.chosenResponse = respBtn.dataset.resp;
+        renderStep();
+        return;
+      }
+
+      const checkRow = e.target.closest('.check-row[data-check]');
+      if (checkRow) {
+        const key = checkRow.dataset.check;
+        if (key === 'need') STATE.checkNeed = !STATE.checkNeed;
+        if (key === 'values') STATE.checkValues = !STATE.checkValues;
+        renderStep();
+        return;
+      }
+
+      if (e.target.closest('#prevStepBtn')) {
+        STATE.step = Math.max(1, STATE.step - 1);
+        renderStep();
+        return;
+      }
+
+      if (e.target.closest('#nextStepBtn')) {
+        STATE.step = Math.min(6, STATE.step + 1);
+        renderStep();
+        return;
+      }
+
+      if (e.target.closest('#resetFlowBtn')) {
+        resetFlow();
+        showToast('Session cleared');
+        return;
+      }
+
+      if (e.target.closest('#completeFlowBtn')) {
+        const emo = getSelectedEmotion();
+        const entry = {
+          id: Date.now(),
+          ts: new Date().toISOString(),
+          emotion: emo ? emo.name : 'General check-in',
+          response: STATE.chosenResponse,
+          note: [STATE.triggerNote.trim(), STATE.actionNote.trim()].filter(Boolean).join(' → ')
+        };
+        STATE.logs.unshift(entry);
+        STATE.logs = STATE.logs.slice(0, 40);
+        safeWrite('pause_logs_v1', STATE.logs);
+        resetFlow();
+        renderLogs();
+        showToast('Saved on device');
+      }
+    });
+
+    function resetFlow() {
+      STATE.step = 1;
+      STATE.selectedEmotionId = null;
+      STATE.triggerNote = '';
+      STATE.checkNeed = false;
+      STATE.checkValues = false;
+      STATE.chosenResponse = RESPONSE_CHOICES[0];
+      STATE.actionNote = '';
+      renderStep();
+    }
+
+    /* Emotion Guide */
+    function renderGuide() {
+      const q = $('guideSearch').value.trim().toLowerCase();
+      const list = EMOTIONS.filter(e => {
+        if (!q) return true;
+        return `${e.name} ${e.need} ${e.impulse} ${e.instead}`.toLowerCase().includes(q);
+      });
+
+      $('guideCount').textContent = `${list.length} of ${EMOTIONS.length}`;
+
+      if (!list.length) {
+        $('guideList').innerHTML = '<div class="empty">No matching emotions found.</div>';
+        return;
+      }
+
+      $('guideList').innerHTML = list.map(e => {
+        const open = STATE.openGuideId === e.id;
+        return `
+          <article class="guide-item ${open ? 'open' : ''}">
+            <button type="button" class="guide-trigger" data-guide="${e.id}" aria-expanded="${open}">
+              <span>
+                <span class="guide-name">${esc(e.name)}</span>
+                <span class="guide-need">Need: ${esc(e.need)}</span>
+              </span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="guide-panel">
+              <div class="guide-meta">
+                <div class="meta-block">
+                  <strong>Need</strong>
+                  ${esc(e.need)}
+                </div>
+                <div class="meta-block">
+                  <strong>Impulse</strong>
+                  ${esc(e.impulse)}
+                </div>
+                <div class="meta-block action-block">
+                  <strong>Instead</strong>
+                  ${esc(e.instead)}
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-full" data-start-emo="${e.id}">Pause with this emotion</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    $('guideSearch').addEventListener('input', renderGuide);
+
+    $('guideList').addEventListener('click', e => {
+      const startBtn = e.target.closest('button[data-start-emo]');
+      if (startBtn) {
+        STATE.selectedEmotionId = startBtn.dataset.startEmo;
+        STATE.step = 3;
+        STATE.overviewMode = false;
+        syncModeCards();
+        renderStep();
+        switchView('pause');
+        showToast('Loaded into Pause');
+        return;
+      }
+
+      const trig = e.target.closest('button[data-guide]');
+      if (trig) {
+        const id = trig.dataset.guide;
+        STATE.openGuideId = STATE.openGuideId === id ? null : id;
+        renderGuide();
+      }
+    });
+
+    /* 24-Hour Cooling-Off Queue */
+    function formatRemaining(unlockAt) {
+      const diff = unlockAt - Date.now();
+      if (diff <= 0) return { ready: true, text: '24h elapsed · Ready to decide calmly' };
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      return { ready: false, text: `${hrs}h ${String(mins).padStart(2, '0')}m remaining` };
+    }
+
+    function renderDefers() {
+      const box = $('deferList');
+      if (!STATE.defers.length) {
+        box.innerHTML = '<div class="empty">Nothing parked. Unplanned purchases or urges wait 24 hours here.</div>';
+        return;
+      }
+
+      box.innerHTML = STATE.defers.map(d => {
+        const status = formatRemaining(d.unlockAt);
+        return `
+          <div class="defer-row">
+            <div>
+              <div class="defer-name">${esc(d.label)}</div>
+              <div class="defer-time ${status.ready ? 'ready' : ''}">${status.text}</div>
+            </div>
+            <button type="button" class="btn btn-secondary" data-del-defer="${d.id}" aria-label="Remove item">${status.ready ? 'Clear' : 'Drop'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('deferForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = $('deferInput').value.trim();
+      if (!val) return;
+      STATE.defers.unshift({
+        id: Date.now(),
+        label: val,
+        unlockAt: Date.now() + 24 * 3600 * 1000
+      });
+      safeWrite('pause_defers_v1', STATE.defers);
+      $('deferInput').value = '';
+      renderDefers();
+      showToast('Parked for 24 hours');
+    });
+
+    $('deferList').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-del-defer]');
+      if (!btn) return;
+      const id = Number(btn.dataset.delDefer);
+      STATE.defers = STATE.defers.filter(d => d.id !== id);
+      safeWrite('pause_defers_v1', STATE.defers);
+      renderDefers();
+    });
+
+    /* Local Pause Log */
+    function renderLogs() {
+      const box = $('logList');
+      if (!STATE.logs.length) {
+        box.innerHTML = '<div class="empty">Completed pauses appear here, stored only on this device.</div>';
+        return;
+      }
+
+      box.innerHTML = STATE.logs.map(item => {
+        const d = new Date(item.ts);
+        const tsStr = isNaN(d)
+          ? ''
+          : `${d.toLocaleDateString([], { day: '2-digit', month: 'short' })} · ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+        return `
+          <article class="log-item">
+            <div class="log-top">
+              <span class="log-emotion">${esc(item.emotion)}</span>
+              <span class="log-ts">${tsStr}</span>
+            </div>
+            <span class="log-choice">${esc(item.response)}</span>
+            ${item.note ? `<p class="log-note">${esc(item.note)}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    $('clearLogBtn').addEventListener('click', () => {
+      if (!STATE.logs.length) return;
+      if (!STATE.confirmClear) {
+        STATE.confirmClear = true;
+        $('clearLogBtn').textContent = 'Tap again to clear';
+        setTimeout(() => {
+          STATE.confirmClear = false;
+          $('clearLogBtn').textContent = 'Clear';
+        }, 3000);
+        return;
+      }
+      STATE.logs = [];
+      STATE.confirmClear = false;
+      $('clearLogBtn').textContent = 'Clear';
+      safeWrite('pause_logs_v1', []);
+      renderLogs();
+      showToast('History cleared');
+    });
+
+    /* Bottom Navigation */
+    function switchView(name) {
+      STATE.view = name;
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      if (name === 'safeguards') renderDefers();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    /* Init */
+    initTheme();
+    updateBreathVisual();
+    renderOverviewSteps();
+    renderStep();
+    renderGuide();
+    renderDefers();
+    renderLogs();
+    setInterval(() => {
+      if (STATE.view === 'safeguards' && STATE.defers.length) renderDefers();
+    }, 30000);
+  </script>
+</body>
+</html>
